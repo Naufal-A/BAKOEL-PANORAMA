@@ -28,6 +28,9 @@ export interface GoogleEnvConfig {
   privateKey: string;
   sheetId: string;
   driveFolderId: string;
+  oauthClientId: string;
+  oauthClientSecret: string;
+  oauthRefreshToken: string;
 }
 
 export type HariOperasional =

@@ -10,6 +10,8 @@ import {
 import { formatRupiah, formatTanggalIndonesia } from "@/lib/format";
 import { buildWhatsAppUrl, siteConfig } from "@/lib/site";
 
+export const revalidate = 300;
+
 export default async function HomePage() {
   const [konfigurasi, menus, pakets, zonas, liburList] = await Promise.all([
     getKonfigurasi(),

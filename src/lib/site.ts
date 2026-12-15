@@ -29,7 +29,10 @@ export const siteConfig: SiteConfig = {
  * Builds a wa.me link with an optional URL-encoded prefilled message.
  */
 export function buildWhatsAppUrl(phoneNumber: string, message?: string): string {
-  const digits = phoneNumber.replace(/\D/g, "");
+  let digits = phoneNumber.replace(/\D/g, "");
+  if (digits.startsWith("0")) {
+    digits = `62${digits.slice(1)}`;
+  }
   const base = `https://wa.me/${digits}`;
 
   if (!message) {
