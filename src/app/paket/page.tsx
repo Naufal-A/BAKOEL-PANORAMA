@@ -9,6 +9,8 @@ import {
 } from "@/lib/data";
 import { formatRupiah, formatTanggalIndonesia } from "@/lib/format";
 
+export const revalidate = 300;
+
 export const metadata: Metadata = {
   title: "Paket & Harga",
   description:

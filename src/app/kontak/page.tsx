@@ -3,6 +3,8 @@ import { getKonfigurasi, getLibur, getZona } from "@/lib/data";
 import { formatRupiah, formatTanggalIndonesia } from "@/lib/format";
 import { buildWhatsAppUrl, siteConfig } from "@/lib/site";
 
+export const revalidate = 300;
+
 export const metadata: Metadata = {
   title: "Kontak & FAQ",
   description:

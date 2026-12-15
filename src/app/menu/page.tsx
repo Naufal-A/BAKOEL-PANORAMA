@@ -4,6 +4,8 @@ import { MenuByDay } from "@/components/MenuByDay";
 import { getKonfigurasi, getLibur, getMenu } from "@/lib/data";
 import { formatTanggalIndonesia } from "@/lib/format";
 
+export const revalidate = 300;
+
 export const metadata: Metadata = {
   title: "Jadwal Menu",
   description:
