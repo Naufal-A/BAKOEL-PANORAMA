@@ -38,91 +38,90 @@ export type HariOperasional =
   | "Jumat"
   | "Sabtu";
 
-export type KategoriMenu =
-  | "Lauk Utama"
-  | "Sayur & Tumisan"
-  | "Paket Rantang"
-  | "Pelengkap";
-
+/**
+ * Tab Google Sheets: Menu Mingguan
+ * Header: hari/tanggal, nama_menu, deskripsi, alergen, url_foto
+ */
 export interface Menu {
-  id: string;
   hari: HariOperasional;
-  nama: string;
+  tanggal: string; // Format YYYY-MM-DD
+  nama_menu: string;
   deskripsi: string;
-  kategori: KategoriMenu;
-  harga: number;
-  fotoUrl: string;
-  tersedia: boolean;
-  unggulan?: boolean;
-  label?: string;
+  alergen: string;
+  url_foto: string;
 }
 
-export type TipePaket = "harian" | "mingguan" | "bulanan";
-
+/**
+ * Tab Google Sheets: Paket
+ * Header: id_paket, nama_paket, deskripsi, jumlah_hari, harga, aktif
+ */
 export interface Paket {
-  id: string;
-  nama: string;
-  tipe: TipePaket;
+  id_paket: string;
+  nama_paket: string;
   deskripsi: string;
+  jumlah_hari: number;
   harga: number;
-  durasiHari: number;
-  jumlahPorsi: number;
-  fitur: string[];
-  fotoUrl: string;
-  populer?: boolean;
-  tersedia: boolean;
-}
-
-export interface Zona {
-  id: string;
-  nama: string;
-  area: string[];
-  ongkir: number;
-  estimasiWaktu: string;
-  minimalOrder: number;
   aktif: boolean;
 }
 
+/**
+ * Tab Google Sheets: Zona
+ * Header: id_zona, nama_zona, cakupan_wilayah, ongkir
+ */
+export interface Zona {
+  id_zona: string;
+  nama_zona: string;
+  cakupan_wilayah: string;
+  ongkir: number;
+}
+
+/**
+ * Tab Google Sheets: Libur
+ * Header: tanggal, keterangan
+ */
 export interface Libur {
-  id: string;
   tanggal: string; // Format YYYY-MM-DD
   keterangan: string;
-  aktif: boolean;
 }
 
+/**
+ * Tab Google Sheets: Konfigurasi
+ * Header: cut_off_jam, cut_off_hari_sebelum, nomor_wa_admin, info_rekening, url_qris
+ */
 export interface Konfigurasi {
-  namaUsaha: string;
-  tagline: string;
-  deskripsi: string;
-  nomorWhatsApp: string;
-  pesanDefaultWhatsApp: string;
-  jamOperasional: string;
-  batasOrderHarian: string;
-  alamat: string;
-  email: string;
-  instagram: string;
-  infoPengiriman: string;
+  cut_off_jam: string; // Contoh: "17:00"
+  cut_off_hari_sebelum: number; // Contoh: 1 (H-1)
+  nomor_wa_admin: string;
+  info_rekening: string;
+  url_qris: string;
 }
 
-export type StatusPesanan =
-  | "baru"
-  | "dikonfirmasi"
-  | "diproses"
-  | "selesai"
-  | "dibatalkan";
+export type StatusPembayaran =
+  | "Menunggu Verifikasi"
+  | "Terverifikasi"
+  | "Ditolak"
+  | "Dibatalkan";
 
+/**
+ * Tab Google Sheets: Pesanan
+ * Header: timestamp, nomor_pesanan, nama, no_wa, paket, tanggal_mulai,
+ *         jumlah_porsi, catatan_alergi, alamat, zona, ongkir, total,
+ *         link_bukti_bayar, status_pembayaran, catatan_admin
+ */
 export interface Pesanan {
-  id: string;
-  tanggalPesan: string; // Format ISO YYYY-MM-DD
-  tanggalMulai: string; // Format ISO YYYY-MM-DD
-  namaPelanggan: string;
-  nomorWhatsApp: string;
+  timestamp: string;
+  nomor_pesanan: string; // Format: BP-YYMMDD-XXXX
+  nama: string;
+  no_wa: string;
+  paket: string;
+  tanggal_mulai: string; // Format YYYY-MM-DD
+  jumlah_porsi: number;
+  catatan_alergi: string;
   alamat: string;
-  zonaId: string;
-  paketId: string;
-  menuIds: string[];
-  jumlahPorsi: number;
-  catatan?: string;
-  totalHarga: number;
-  status: StatusPesanan;
+  zona: string;
+  ongkir: number;
+  total: number;
+  link_bukti_bayar: string;
+  status_pembayaran: StatusPembayaran;
+  catatan_admin: string;
 }

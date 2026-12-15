@@ -16,48 +16,48 @@ import type {
 } from "@/types";
 
 /**
- * Mengambil daftar menu harian (Senin–Sabtu).
- * Saat integrasi Google Sheets siap, cukup ganti implementasi fungsi ini.
+ * Mengambil daftar Menu Mingguan (Senin–Sabtu).
+ * Nantinya diganti dengan pembacaan tab "Menu Mingguan" di Google Sheets.
  */
 export async function getMenu(): Promise<Menu[]> {
   return MOCK_MENU;
 }
 
 /**
- * Mengambil daftar paket katering (harian, mingguan, bulanan).
- * Saat integrasi Google Sheets siap, cukup ganti implementasi fungsi ini.
+ * Mengambil daftar Paket yang aktif.
+ * Nantinya diganti dengan pembacaan tab "Paket" di Google Sheets.
  */
 export async function getPaket(): Promise<Paket[]> {
-  return MOCK_PAKET;
+  return MOCK_PAKET.filter((paket) => paket.aktif);
 }
 
 /**
- * Mengambil daftar zona pengantaran beserta ongkir.
- * Saat integrasi Google Sheets siap, cukup ganti implementasi fungsi ini.
+ * Mengambil daftar Zona pengantaran dan ongkir flat.
+ * Nantinya diganti dengan pembacaan tab "Zona" di Google Sheets.
  */
 export async function getZona(): Promise<Zona[]> {
-  return MOCK_ZONA.filter((zona) => zona.aktif);
+  return MOCK_ZONA;
 }
 
 /**
- * Mengambil daftar tanggal libur operasional.
- * Saat integrasi Google Sheets siap, cukup ganti implementasi fungsi ini.
+ * Mengambil daftar tanggal Libur operasional.
+ * Nantinya diganti dengan pembacaan tab "Libur" di Google Sheets.
  */
 export async function getLibur(): Promise<Libur[]> {
-  return MOCK_LIBUR.filter((libur) => libur.aktif);
+  return MOCK_LIBUR;
 }
 
 /**
- * Mengambil konfigurasi umum usaha Bakoel.
- * Saat integrasi Google Sheets siap, cukup ganti implementasi fungsi ini.
+ * Mengambil Konfigurasi (cut-off, WA admin, rekening, QRIS).
+ * Nantinya diganti dengan pembacaan tab "Konfigurasi" di Google Sheets.
  */
 export async function getKonfigurasi(): Promise<Konfigurasi> {
   return MOCK_KONFIGURASI;
 }
 
 /**
- * Mengambil daftar pesanan (untuk kebutuhan admin / sinkronisasi sheet).
- * Saat integrasi Google Sheets siap, cukup ganti implementasi fungsi ini.
+ * Mengambil daftar Pesanan.
+ * Nantinya diganti dengan pembacaan tab "Pesanan" di Google Sheets.
  */
 export async function getPesanan(): Promise<Pesanan[]> {
   return MOCK_PESANAN;

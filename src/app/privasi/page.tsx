@@ -1,82 +1,94 @@
 import type { Metadata } from "next";
 import { getKonfigurasi } from "@/lib/data";
+import { buildWhatsAppUrl, siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Kebijakan Privasi",
   description:
-    "Kebijakan privasi pengelolaan data pelanggan layanan katering rumahan Bakoel.",
+    "Kebijakan privasi pengelolaan data pelanggan dan bukti pembayaran di Bakoel Panorama.",
 };
 
 export default async function PrivasiPage() {
   const konfigurasi = await getKonfigurasi();
+  const waHref = buildWhatsAppUrl(
+    konfigurasi.nomor_wa_admin,
+    "Halo Admin Bakoel Panorama, saya ingin bertanya terkait data pribadi pesanan saya.",
+  );
 
   return (
     <article className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
       <span className="inline-flex items-center rounded-full bg-oat px-3 py-1 text-xs font-semibold uppercase tracking-wider text-terracotta">
-        Informasi Hukum
+        Privasi Pelanggan
       </span>
       <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-espresso sm:text-4xl">
         Kebijakan Privasi
       </h1>
-      <p className="mt-3 text-sm text-cocoa">
-        Berlaku untuk layanan katering rumahan {konfigurasi.namaUsaha}.
+      <p className="mt-3 text-base text-cocoa">
+        Berlaku untuk seluruh pemesanan katering harian di {siteConfig.name}.
       </p>
 
-      <div className="mt-8 space-y-8 rounded-3xl border border-border-warm bg-cream p-6 text-sm leading-relaxed text-cocoa sm:p-8">
+      <div className="mt-8 space-y-8 rounded-3xl border border-border-warm bg-cream p-6 text-base leading-relaxed text-cocoa sm:p-8">
         <section>
           <h2 className="font-display text-lg font-semibold text-espresso">
-            1. Data yang Kami Kumpulkan
+            1. Data yang Dikumpulkan
           </h2>
           <p className="mt-2">
-            Saat Anda menghubungi atau memesan melalui {konfigurasi.namaUsaha},
-            kami hanya mengumpulkan informasi yang diperlukan untuk memproses
-            pesanan dan pengantaran, meliputi:
+            Karena {siteConfig.name} tidak menggunakan sistem login pelanggan,
+            kami hanya meminta data yang diperlukan pada formulir pemesanan:
           </p>
-          <ul className="mt-2 list-disc space-y-1 pl-5">
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
             <li>Nama lengkap penerima pesanan.</li>
-            <li>Nomor WhatsApp aktif untuk konfirmasi dan koordinasi kurir.</li>
-            <li>Alamat lengkap serta zona pengantaran.</li>
-            <li>Catatan khusus terkait alergi atau preferensi makanan.</li>
+            <li>Nomor WhatsApp aktif untuk konfirmasi manual oleh admin.</li>
+            <li>Alamat lengkap, zona pengantaran, serta catatan alergi makanan.</li>
+            <li>Bukti transfer/QRIS (JPG, PNG, atau PDF) untuk verifikasi pembayaran.</li>
           </ul>
         </section>
 
         <section>
           <h2 className="font-display text-lg font-semibold text-espresso">
-            2. Penggunaan Informasi
+            2. Penggunaan &amp; Penyimpanan Data
           </h2>
-          <p className="mt-2">
-            Data pelanggan digunakan secara eksklusif untuk menyiapkan pesanan
-            sesuai catatan, menjadwalkan pengantaran harian/langganan, serta
-            memberikan informasi apabila terdapat perubahan menu atau jadwal
-            libur operasional.
+          <p className="mt-2 text-sm">
+            Data pesanan dicatat untuk keperluan penyiapan makanan, penjadwalan
+            pengantaran, dan verifikasi pembayaran oleh admin. Bukti pembayaran
+            disimpan secara aman dan hanya diakses oleh tim admin internal.
           </p>
         </section>
 
         <section>
           <h2 className="font-display text-lg font-semibold text-espresso">
-            3. Penyimpanan &amp; Keamanan Data
+            3. Kerahasiaan Informasi
           </h2>
-          <p className="mt-2">
-            {konfigurasi.namaUsaha} tidak menjual, menyewakan, atau membagikan
-            data pribadi Anda kepada pihak ketiga di luar kebutuhan operasional
-            pengantaran internal kami.
+          <p className="mt-2 text-sm">
+            {siteConfig.name} tidak menjual, menyewakan, atau membagikan data
+            pribadi pelanggan kepada pihak ketiga di luar kebutuhan pengantaran
+            pesanan Anda.
           </p>
         </section>
 
         <section>
           <h2 className="font-display text-lg font-semibold text-espresso">
-            4. Hak Pelanggan &amp; Kontak
+            4. Pertanyaan &amp; Penghapusan Data
           </h2>
-          <p className="mt-2">
-            Anda berhak meminta pembaruan atau penghapusan data pesanan Anda
-            kapan saja dengan menghubungi kami melalui email{" "}
+          <p className="mt-2 text-sm">
+            Jika Anda ingin memperbarui atau menghapus data pesanan Anda,
+            silakan hubungi admin kami melalui{" "}
             <a
-              href={`mailto:${konfigurasi.email}`}
-              className="font-medium text-terracotta hover:underline"
+              href={waHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-terracotta hover:underline"
             >
-              {konfigurasi.email}
+              WhatsApp Admin
             </a>{" "}
-            atau melalui WhatsApp resmi {konfigurasi.namaUsaha}.
+            atau email{" "}
+            <a
+              href={`mailto:${siteConfig.contact.email}`}
+              className="font-semibold text-terracotta hover:underline"
+            >
+              {siteConfig.contact.email}
+            </a>
+            .
           </p>
         </section>
       </div>
